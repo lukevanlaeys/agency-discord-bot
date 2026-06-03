@@ -20,6 +20,7 @@ const ALLOWED_CHANNELS = [
   "follow-up-scripts",
   "links-and-resources",
   "general-chat",
+  "wins-and-closes",
 ];
 
 const PREFIX = "!ask";
@@ -70,98 +71,26 @@ National Life Group: (800) 906-3310
 Transamerica: (877) 234-4848
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-E-APP GUIDES & POLICY SUMMARIES (mytrustedadvisor.wixsite.com/eappguides)
+E-APP GUIDES (mytrustedadvisor.wixsite.com/eappguides)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Full E-App Guides Hub: https://mytrustedadvisor.wixsite.com/eappguides
-Telesales Bootcamp: https://mytrustedadvisor.wixsite.com/eappguides/telesales-bootcamp
-
-AETNA:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/aetna-eapp-tutorial
-- E-Signature Guide: https://securelc.wixsite.com/eappguides/aetna-eapp-tutorial#aetna-signature-code
-- Policy Summary (Standard/Preferred): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_0b8afbe685ac4b40822233c5ca203b0d.docx
-- Policy Summary (Modified): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_2b628a46f4634acfabf7c3b117b11d9d.docx
-
-AMERICAN-AMICABLE:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/amam-eapp-tutorial
-- E-Signature Guide: https://securelc.wixsite.com/eappguides/amam-eapp-tutorial#amam-signature-guide
-- Policy Summary (Family-Senior Choice LEVEL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_36f5512801674e5792725ad06b7c7ef0.docx
-- Policy Summary (Senior Choice GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_a322237a695a4e9d933262677484483c.docx
-- Policy Summary (ROP 0-64): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_ee16912667ac4740a9c5a63e5bbad9f0.docx
-- Policy Summary (ROP 65-85): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_d2418c889b9a454c9bdc72519c2efd3f.docx
-
-AMERICO:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/americo-eapp-tutorial
-- E-Signature #1: https://securelc.wixsite.com/eappguides/americo-eapp-tutorial#americo-esign-1
-- E-Signature #2: https://securelc.wixsite.com/eappguides/americo-eapp-tutorial#americoesign2
-- Policy Summary (Eagle Select 1-2 LEVEL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_30e497740e594809a2ef7084f5c6f3f4.docx
-- Policy Summary (Eagle Select 3 GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_cc9fb7dd34424dd5a46163d53c59ffc4.docx
-- Policy Summary (IUL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_758615c367c24d3ca2a69f9c783c1bdf.docx
-- Policy Summary (Term 100): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_368e189b774e4638b1ebc6d7f6803890.docx
-- Policy Summary (CBO 50): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_5df64e5f7f3949f5b1c6a357e2fd11cf.docx
-- Policy Summary (CBO 100): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_5d6cacd40ea346b9939534cc30a34cdb.docx
-
-COREBRIDGE:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/corebridge-eapp-tutorial
-- E-Signature #1: https://securelc.wixsite.com/eappguides/corebridge-eapp-tutorial#esign-1
-- E-Signature #2: https://securelc.wixsite.com/eappguides/corebridge-eapp-tutorial#esign-2
-- Policy Summary (SIWL LEVEL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_8ed1cd1e8c6445d99545e2b6802eaa89.docx
-- Policy Summary (SIWL GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_a12d97bac09d4d84a5c54b747cc376b2.docx
-
-LIBERTY BANKERS:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/liberty-bankers
-- E-Signature Guide: https://securelc.wixsite.com/eappguides/liberty-bankers#esign
-- Policy Summary (Preferred/Standard): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_1af445fbb55349a2a1fc2f58192f1b26.docx
-
-MUTUAL OF OMAHA:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/mutual-eapp-tutorial
-- E-Sign #1 HIPAA: https://securelc.wixsite.com/eappguides/mutual-eapp-tutorial#hippasignature
-- E-Sign #2 Final Sig: https://securelc.wixsite.com/eappguides/mutual-eapp-tutorial#esignguide2
-- Policy Summary (Living Promise LEVEL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_5a225801723b445483c52344fa956cf6.docx
-- Policy Summary (Living Promise GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_c188d09492534e738d7c598e7770ecfc.docx
-- Policy Summary (IULE Express): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_1a72ffa015f34c40a4d7adac9479651f.docx
-- Policy Summary (Term Life Express): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_6342eca6a9db47de97b5e6bda3549e9e.docx
-
-NATIONAL LIFE GROUP:
-- E-App Guide: https://securelc.wixsite.com/eappguides/producttraining
-- Policy Summary (Flexlife IUL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_d26e010c6d144ecab5a6caa17bda22f2.docx
-- Policy Summary (Term LSW): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_481123db25ce4b3eb331bd40ae33a5ba.docx
-
-ROYAL NEIGHBORS:
-- E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/royal-neighbors-eapp-tutorial
-- E-Signature Guide: https://securelc.wixsite.com/eappguides/royal-neighbors-eapp-tutorial#e-signature-guide
-- Policy Summary (Ensured Legacy LEVEL): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_b119b493c98145e8ac45ddea7819c704.docx
-- Policy Summary (Ensured Legacy GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_12c3d155978242938977ba11f33c0526.docx
-- Policy Summary (Ensured Legacy GUARANTEED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_3345e85f654d4eceaf8dd4fc129f2a82.docx
-
-TRANSAMERICA:
-- Solutions E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/transamerica-solutions-eapp-guide
-- Solutions E-Sign Guide: https://securelc.wixsite.com/eappguides/transamerica-solutions-eapp-guide#trans-solutions-esign
-- Express E-App Guide: https://mytrustedadvisor.wixsite.com/eappguides/transamerica-express-eapp-tutorial
-- Express E-Sign #1: https://securelc.wixsite.com/eappguides/transamerica-express-eapp-tutorial#1-trans-express-signature-guide
-- Express E-Sign #2: https://securelc.wixsite.com/eappguides/transamerica-express-eapp-tutorial#2ndexpresssignature
-- Express E-Sign #3: https://securelc.wixsite.com/eappguides/transamerica-express-eapp-tutorial#final-trans-signature
-- Policy Summary (Solutions/Express Preferred/Standard): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_a8587865156b4c6fa1d71550355c883c.docx
-- Policy Summary (Easy Solutions/Express GRADED): https://120118e6-289c-4cb6-87cf-2a61ddb0d106.filesusr.com/ugd/ca5012_36e7452b51ca45a690387541677f8643.docx
-
-VETERAN'S AFFAIRS LIFE:
-- Burial Benefit Plan Details: https://www.benefits.va.gov/compensation/claims-special-burial.asp
-- VA Life Plan Details & Rates: https://www.va.gov/life-insurance/options-eligibility/valife/
-- Group Life (VGLI) Plan Details & Rates: https://www.va.gov/life-insurance/options-eligibility/vgli/
+Full Hub: https://mytrustedadvisor.wixsite.com/eappguides
+Aetna: https://mytrustedadvisor.wixsite.com/eappguides/aetna-eapp-tutorial
+Americo: https://mytrustedadvisor.wixsite.com/eappguides/americo-eapp-tutorial
+American-Amicable: https://mytrustedadvisor.wixsite.com/eappguides/amam-eapp-tutorial
+Corebridge: https://mytrustedadvisor.wixsite.com/eappguides/corebridge-eapp-tutorial
+Mutual of Omaha: https://mytrustedadvisor.wixsite.com/eappguides/mutual-eapp-tutorial
+Transamerica Solutions: https://mytrustedadvisor.wixsite.com/eappguides/transamerica-solutions-eapp-guide
+Transamerica Express: https://mytrustedadvisor.wixsite.com/eappguides/transamerica-express-eapp-tutorial
+Liberty Bankers: https://mytrustedadvisor.wixsite.com/eappguides/liberty-bankers
+Royal Neighbors: https://mytrustedadvisor.wixsite.com/eappguides/royal-neighbors-eapp-tutorial
+National Life Group: https://securelc.wixsite.com/eappguides/producttraining
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 TRAINING RESOURCES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Full training hub: https://www.limitlessagencies.com/training
-Integrity LeadCenter: https://leads.integrity.com
-Quoting Tools & Underwriting Guides: https://www.limitlessagencies.com/carriers
-
-Training categories: Mindset, Winning in Sales, Final Expense scripts, Mortgage Protection, Overcoming Objections, Referrals & Retention
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-LICENSING
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Get licensed with FFL Limitless: https://getyourinsurancelicense.com/ffl-limitless
-Contact: Nina@ffllimitless.com
+Licensing: https://getyourinsurancelicense.com/ffl-limitless
+Contact Nina: Nina@ffllimitless.com
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SALES KNOWLEDGE — CDL TRUCK DRIVER NICHE
@@ -188,6 +117,88 @@ SALES KNOWLEDGE — CDL TRUCK DRIVER NICHE
 TONE: Direct, no fluff. Sales pro tone. Scripts use Agent:/Prospect: format.
 Never give legal/tax advice. Never quote exact prices.`;
 
+// ── Win tracking ──────────────────────────────────────────────────────────────
+// Format: Carrier/Product - $AP - MM/DD
+const WIN_REGEX = /(.+?)\s*-\s*\$?([\d,]+)\s*(?:AP)?\s*-\s*(\d{1,2}\/\d{1,2})/i;
+
+// In-memory store: { userId: { username, wins: [{carrier, ap, date}] } }
+const dailyWins = new Map();
+
+function resetDailyWins() {
+  dailyWins.clear();
+  console.log("🔄 Daily wins reset");
+}
+
+function parseWin(content, author) {
+  const match = content.match(WIN_REGEX);
+  if (!match) return null;
+  const carrier = match[1].trim();
+  const ap = parseFloat(match[2].replace(/,/g, ""));
+  const date = match[3].trim();
+  if (isNaN(ap)) return null;
+  return { carrier, ap, date, username: author.username, userId: author.id };
+}
+
+function buildLeaderboard() {
+  if (dailyWins.size === 0) return null;
+
+  // Sort by total AP descending
+  const sorted = [...dailyWins.values()].sort((a, b) => {
+    const totalA = a.wins.reduce((s, w) => s + w.ap, 0);
+    const totalB = b.wins.reduce((s, w) => s + w.ap, 0);
+    return totalB - totalA;
+  });
+
+  const medals = ["🥇", "🥈", "🥉"];
+  const totalAgencyAP = sorted.reduce((s, a) => s + a.wins.reduce((ss, w) => ss + w.ap, 0), 0);
+  const totalPolicies = sorted.reduce((s, a) => s + a.wins.length, 0);
+
+  let board = `🏆 **END OF DAY LEADERBOARD** — ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}\n`;
+  board += `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+  sorted.forEach((agent, i) => {
+    const totalAP = agent.wins.reduce((s, w) => s + w.ap, 0);
+    const medal = medals[i] || `**${i + 1}.**`;
+    board += `${medal} **${agent.username}**\n`;
+    board += `   💰 $${totalAP.toLocaleString()} AP | 📋 ${agent.wins.length} ${agent.wins.length === 1 ? "policy" : "policies"}\n`;
+    agent.wins.forEach(w => {
+      board += `   └ ${w.carrier} — $${w.ap.toLocaleString()} AP — ${w.date}\n`;
+    });
+    board += "\n";
+  });
+
+  board += `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+  board += `📊 **Agency Total:** $${totalAgencyAP.toLocaleString()} AP | ${totalPolicies} ${totalPolicies === 1 ? "policy" : "policies"}\n`;
+  board += `🔥 Let's get it again tomorrow!`;
+
+  return board;
+}
+
+// ── Schedule leaderboard at 9PM MST (UTC-7) = 4:00 AM UTC ────────────────────
+function scheduleLeaderboard(channel) {
+  const now = new Date();
+  // Post at 9PM MST = 04:00 UTC next day
+  const next9PM = new Date();
+  next9PM.setUTCHours(4, 0, 0, 0);
+  if (next9PM <= now) next9PM.setUTCDate(next9PM.getUTCDate() + 1);
+
+  const msUntil = next9PM - now;
+  console.log(`⏰ Leaderboard scheduled in ${Math.round(msUntil / 1000 / 60)} minutes`);
+
+  setTimeout(async () => {
+    const board = buildLeaderboard();
+    if (board) {
+      await channel.send(board);
+    } else {
+      await channel.send(`📊 **END OF DAY** — No wins logged today. Go get some tomorrow! 💪`);
+    }
+    resetDailyWins();
+    // Schedule next day
+    scheduleLeaderboard(channel);
+  }, msUntil);
+}
+
+// ── Cooldown ──────────────────────────────────────────────────────────────────
 const cooldowns = new Map();
 const COOLDOWN_MS = 5000;
 
@@ -207,8 +218,27 @@ function formatResponse(text) {
   return chunks;
 }
 
+// ── Message handler ───────────────────────────────────────────────────────────
 discord.on(Events.MessageCreate, async (message) => {
   if (message.author.bot) return;
+
+  // Win tracking in #wins-and-closes
+  if (message.channel.name?.includes("wins-and-closes")) {
+    const win = parseWin(message.content, message.author);
+    if (win) {
+      if (!dailyWins.has(win.userId)) {
+        dailyWins.set(win.userId, { username: win.username, wins: [] });
+      }
+      dailyWins.get(win.userId).wins.push({
+        carrier: win.carrier,
+        ap: win.ap,
+        date: win.date,
+      });
+      await message.react("🔥");
+      return;
+    }
+  }
+
   if (!isAllowedChannel(message.channel)) return;
 
   const botMentioned = message.mentions.has(discord.user);
@@ -221,17 +251,14 @@ discord.on(Events.MessageCreate, async (message) => {
 
   if (!question) {
     await message.reply(
-      "Hey! Ask me anything — carrier links, e-app guides, policy summaries, phone numbers, objection scripts, product knowledge, or licensing. Example: `!ask what is the Americo e-app guide link?`"
+      "Hey! Ask me anything — carrier links, e-app guides, objection scripts, product knowledge, or licensing. Example: `!ask what is the Americo e-app guide?`"
     );
     return;
   }
 
   const userId = message.author.id;
   const lastUsed = cooldowns.get(userId) || 0;
-  if (Date.now() - lastUsed < COOLDOWN_MS) {
-    await message.react("⏳");
-    return;
-  }
+  if (Date.now() - lastUsed < COOLDOWN_MS) { await message.react("⏳"); return; }
   cooldowns.set(userId, Date.now());
 
   await message.channel.sendTyping();
@@ -241,30 +268,34 @@ discord.on(Events.MessageCreate, async (message) => {
       model: "claude-sonnet-4-5",
       max_tokens: 1000,
       system: SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: `Channel: #${message.channel.name}\nQuestion: ${question}`,
-        },
-      ],
+      messages: [{ role: "user", content: `Channel: #${message.channel.name}\nQuestion: ${question}` }],
     });
 
     const answer = response.content[0].text;
     const chunks = formatResponse(answer);
     await message.reply(chunks[0]);
-    for (let i = 1; i < chunks.length; i++) {
-      await message.channel.send(chunks[i]);
-    }
+    for (let i = 1; i < chunks.length; i++) await message.channel.send(chunks[i]);
   } catch (error) {
     console.error("Claude API error:", error);
-    await message.reply("⚠️ Something went wrong. Try again in a moment or ping your team lead.");
+    await message.reply("⚠️ Something went wrong. Try again in a moment.");
   }
 });
 
-discord.once(Events.ClientReady, (client) => {
+// ── Ready ─────────────────────────────────────────────────────────────────────
+discord.once(Events.ClientReady, async (client) => {
   console.log(`✅ Bot online as ${client.user.tag}`);
   console.log(`📡 Listening in: ${ALLOWED_CHANNELS.join(", ")}`);
   client.user.setActivity("!ask me anything", { type: 3 });
+
+  // Find #wins-and-closes and schedule the leaderboard
+  const guild = client.guilds.cache.first();
+  if (guild) {
+    const winsChannel = guild.channels.cache.find(c => c.name?.includes("wins-and-closes"));
+    if (winsChannel) {
+      scheduleLeaderboard(winsChannel);
+      console.log(`🏆 Leaderboard scheduled for 9PM MST in #${winsChannel.name}`);
+    }
+  }
 });
 
 discord.login(process.env.DISCORD_TOKEN);
