@@ -71,7 +71,7 @@ National Life Group: (800) 906-3310
 Transamerica: (877) 234-4848
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-E-APP GUIDES (mytrustedadvisor.wixsite.com/eappguides)
+E-APP GUIDES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Full Hub: https://mytrustedadvisor.wixsite.com/eappguides
 Aetna: https://mytrustedadvisor.wixsite.com/eappguides/aetna-eapp-tutorial
@@ -97,7 +97,7 @@ SALES KNOWLEDGE — CDL TRUCK DRIVER NICHE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 1. OBJECTION HANDLING
 - "I already have insurance through my company" → explain gaps in group coverage, portability
-- "I can't afford it" → daily cost framing (cost of a coffee)
+- "I can't afford it" → daily cost framing
 - "I need to think about it" → uncover real hesitation, insurability urgency
 - "My wife handles finances" → include spouse in conversation
 - "I'm healthy, I don't need it" → rates lock in now, harder to qualify later
@@ -117,85 +117,177 @@ SALES KNOWLEDGE — CDL TRUCK DRIVER NICHE
 TONE: Direct, no fluff. Sales pro tone. Scripts use Agent:/Prospect: format.
 Never give legal/tax advice. Never quote exact prices.`;
 
-// ── Win tracking ──────────────────────────────────────────────────────────────
-// Format: Carrier/Product - $AP - MM/DD
-const WIN_REGEX = /(.+?)\s*-\s*\$?([\d,]+)\s*(?:AP)?\s*-\s*(\d{1,2}\/\d{1,2})/i;
+// ── Win parsing ───────────────────────────────────────────────────────────────
+// Flexible: catches any format with a dollar amount somewhere in the message
+// Examples:
+//   Americo FE - $1,200 AP - 06/15
+//   Mutual of Omaha IUL $1853.40 06/11
+//   Trans Term | 900 ap | 6/3
+//   Just closed Americo FE for $1200!
+const WIN_PATTERNS = [
+  // Standard format: carrier - $amount - date
+  /^(.+?)\s*[-|]\s*\$?([\d,]+(?:\.\d+)?)\s*(?:AP|ap)?\s*[-|]\s*(\d{1,2}\/\d{1,2})/i,
+  // With AP label anywhere
+  /^(.+?)\s+\$?([\d,]+(?:\.\d+)?)\s*(?:AP|ap)\s+(\d{1,2}\/\d{1,2})/i,
+  // Amount then date no separator
+  /^(.+?)\s+\$?([\d,]+(?:\.\d+)?)\s+(\d{1,2}\/\d{1,2})/i,
+  // Loose: just needs carrier words + $ amount
+  /^(.+?)\s+(?:for\s+)?\$?([\d,]+(?:\.\d+)?)/i,
+];
 
-// In-memory store: { userId: { username, wins: [{carrier, ap, date}] } }
-const dailyWins = new Map();
-
-function resetDailyWins() {
-  dailyWins.clear();
-  console.log("🔄 Daily wins reset");
-}
+// Known bot commands / non-win messages to ignore
+const IGNORE_PATTERNS = [
+  /^!ask/i,
+  /^!win/i,
+  /^@/,
+  /^\?/,
+  /^http/i,
+];
 
 function parseWin(content, author) {
-  const match = content.match(WIN_REGEX);
-  if (!match) return null;
-  const carrier = match[1].trim();
-  const ap = parseFloat(match[2].replace(/,/g, ""));
-  const date = match[3].trim();
-  if (isNaN(ap)) return null;
-  return { carrier, ap, date, username: author.username, userId: author.id };
+  const trimmed = content.trim();
+
+  // Skip bot commands and non-win messages
+  if (IGNORE_PATTERNS.some(p => p.test(trimmed))) return null;
+
+  // Must contain a dollar amount or number followed by AP to be a win
+  if (!/\$[\d,]+|[\d,]+\s*AP/i.test(trimmed)) return null;
+
+  for (const pattern of WIN_PATTERNS) {
+    const match = trimmed.match(pattern);
+    if (match) {
+      const carrier = match[1].trim().replace(/^(just\s+closed|closed|sold|wrote)\s+/i, "");
+      const ap = parseFloat(match[2].replace(/,/g, ""));
+      const date = match[3] || new Date().toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
+      if (!isNaN(ap) && ap > 0 && carrier.length > 1) {
+        return { carrier, ap, date, username: author.username, userId: author.id };
+      }
+    }
+  }
+  return null;
 }
 
-function buildLeaderboard() {
-  if (dailyWins.size === 0) return null;
+// ── Win storage ───────────────────────────────────────────────────────────────
+// daily: resets every night after leaderboard
+// weekly: resets every Sunday after weekly board
+// monthly: resets last day of month after monthly board
+const dailyWins = new Map();
+const weeklyWins = new Map();
+const monthlyWins = new Map();
 
-  // Sort by total AP descending
-  const sorted = [...dailyWins.values()].sort((a, b) => {
-    const totalA = a.wins.reduce((s, w) => s + w.ap, 0);
-    const totalB = b.wins.reduce((s, w) => s + w.ap, 0);
-    return totalB - totalA;
+function addWin(store, win) {
+  if (!store.has(win.userId)) {
+    store.set(win.userId, { username: win.username, wins: [] });
+  }
+  store.get(win.userId).wins.push({ carrier: win.carrier, ap: win.ap, date: win.date });
+}
+
+function buildBoard(store, title, emoji) {
+  const medals = ["🥇", "🥈", "🥉"];
+  const sorted = [...store.values()].sort((a, b) => {
+    return b.wins.reduce((s, w) => s + w.ap, 0) - a.wins.reduce((s, w) => s + w.ap, 0);
   });
 
-  const medals = ["🥇", "🥈", "🥉"];
-  const totalAgencyAP = sorted.reduce((s, a) => s + a.wins.reduce((ss, w) => ss + w.ap, 0), 0);
+  const totalAP = sorted.reduce((s, a) => s + a.wins.reduce((ss, w) => ss + w.ap, 0), 0);
   const totalPolicies = sorted.reduce((s, a) => s + a.wins.length, 0);
 
-  let board = `🏆 **END OF DAY LEADERBOARD** — ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}\n`;
+  let board = `${emoji} **${title}**\n`;
   board += `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
-  sorted.forEach((agent, i) => {
-    const totalAP = agent.wins.reduce((s, w) => s + w.ap, 0);
-    const medal = medals[i] || `**${i + 1}.**`;
-    board += `${medal} **${agent.username}**\n`;
-    board += `   💰 $${totalAP.toLocaleString()} AP | 📋 ${agent.wins.length} ${agent.wins.length === 1 ? "policy" : "policies"}\n`;
-    agent.wins.forEach(w => {
-      board += `   └ ${w.carrier} — $${w.ap.toLocaleString()} AP — ${w.date}\n`;
+  if (sorted.length === 0) {
+    board += `No wins logged. Let's fix that.\n\n`;
+  } else {
+    sorted.forEach((agent, i) => {
+      const agentAP = agent.wins.reduce((s, w) => s + w.ap, 0);
+      const medal = medals[i] || `**${i + 1}.**`;
+      board += `${medal} **${agent.username}**\n`;
+      board += `   💰 $${agentAP.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} AP | 📋 ${agent.wins.length} ${agent.wins.length === 1 ? "policy" : "policies"}\n`;
+      agent.wins.forEach(w => {
+        board += `   └ ${w.carrier} — $${w.ap.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} AP — ${w.date}\n`;
+      });
+      board += "\n";
     });
-    board += "\n";
-  });
+  }
 
   board += `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-  board += `📊 **Agency Total:** $${totalAgencyAP.toLocaleString()} AP | ${totalPolicies} ${totalPolicies === 1 ? "policy" : "policies"}\n`;
-  board += `🔥 Let's get it again tomorrow!`;
-
+  board += `📊 **Agency Total:** $${totalAP.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} AP | ${totalPolicies} ${totalPolicies === 1 ? "policy" : "policies"}\n`;
+  board += `🔥 Let's get it again!`;
   return board;
 }
 
-// ── Schedule leaderboard at 9PM MST (UTC-7) = 4:00 AM UTC ────────────────────
-function scheduleLeaderboard(channel) {
+// ── Scheduler ─────────────────────────────────────────────────────────────────
+// All times in MST (UTC-7)
+function getMSTDate() {
   const now = new Date();
-  // Post at 9PM MST = 04:00 UTC next day
-  const next9PM = new Date();
-  next9PM.setUTCHours(4, 0, 0, 0);
-  if (next9PM <= now) next9PM.setUTCDate(next9PM.getUTCDate() + 1);
+  const mst = new Date(now.toLocaleString("en-US", { timeZone: "America/Denver" }));
+  return mst;
+}
 
-  const msUntil = next9PM - now;
-  console.log(`⏰ Leaderboard scheduled in ${Math.round(msUntil / 1000 / 60)} minutes`);
+function msUntilMST(hour, minute = 0) {
+  const now = new Date();
+  const mst = new Date(now.toLocaleString("en-US", { timeZone: "America/Denver" }));
+  const target = new Date(mst);
+  target.setHours(hour, minute, 0, 0);
+  if (target <= mst) target.setDate(target.getDate() + 1);
+  return target - mst;
+}
 
-  setTimeout(async () => {
-    const board = buildLeaderboard();
-    if (board) {
+function isLastDayOfMonth() {
+  const mst = getMSTDate();
+  const tomorrow = new Date(mst);
+  tomorrow.setDate(mst.getDate() + 1);
+  return tomorrow.getDate() === 1;
+}
+
+function isSunday() {
+  return getMSTDate().getDay() === 0;
+}
+
+function getMonthName() {
+  return getMSTDate().toLocaleString("en-US", { month: "long" });
+}
+
+function getWeekRange() {
+  const mst = getMSTDate();
+  const sunday = new Date(mst);
+  sunday.setDate(mst.getDate() - mst.getDay());
+  const start = sunday.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const end = mst.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return `${start} – ${end}`;
+}
+
+async function scheduleAll(channel) {
+  // Daily at 9PM MST
+  const scheduleDailyBoard = () => {
+    const ms = msUntilMST(21, 0);
+    console.log(`⏰ Daily board in ${Math.round(ms / 60000)} min`);
+    setTimeout(async () => {
+      const board = buildBoard(dailyWins, `END OF DAY LEADERBOARD — ${getMSTDate().toLocaleDateString("en-US", { month: "short", day: "numeric" })}`, "🏆");
       await channel.send(board);
-    } else {
-      await channel.send(`📊 **END OF DAY** — No wins logged today. Go get some tomorrow! 💪`);
-    }
-    resetDailyWins();
-    // Schedule next day
-    scheduleLeaderboard(channel);
-  }, msUntil);
+      dailyWins.clear();
+      console.log("✅ Daily board posted, wins reset");
+
+      // Weekly board posts Sunday at 9PM after daily
+      if (isSunday()) {
+        const weekly = buildBoard(weeklyWins, `WEEKLY LEADERBOARD — ${getWeekRange()}`, "📅");
+        await channel.send(weekly);
+        weeklyWins.clear();
+        console.log("✅ Weekly board posted");
+      }
+
+      // Monthly board posts last day of month at 9PM after daily
+      if (isLastDayOfMonth()) {
+        const monthly = buildBoard(monthlyWins, `MONTHLY LEADERBOARD — ${getMonthName()}`, "📆");
+        await channel.send(monthly);
+        monthlyWins.clear();
+        console.log("✅ Monthly board posted");
+      }
+
+      scheduleDailyBoard();
+    }, ms);
+  };
+
+  scheduleDailyBoard();
 }
 
 // ── Cooldown ──────────────────────────────────────────────────────────────────
@@ -226,15 +318,11 @@ discord.on(Events.MessageCreate, async (message) => {
   if (message.channel.name?.includes("wins-and-closes")) {
     const win = parseWin(message.content, message.author);
     if (win) {
-      if (!dailyWins.has(win.userId)) {
-        dailyWins.set(win.userId, { username: win.username, wins: [] });
-      }
-      dailyWins.get(win.userId).wins.push({
-        carrier: win.carrier,
-        ap: win.ap,
-        date: win.date,
-      });
+      addWin(dailyWins, win);
+      addWin(weeklyWins, win);
+      addWin(monthlyWins, win);
       await message.react("🔥");
+      console.log(`🏆 Win logged: ${win.username} — ${win.carrier} $${win.ap} AP`);
       return;
     }
   }
@@ -250,9 +338,7 @@ discord.on(Events.MessageCreate, async (message) => {
   if (botMentioned) question = question.replace(`<@${discord.user.id}>`, "").trim();
 
   if (!question) {
-    await message.reply(
-      "Hey! Ask me anything — carrier links, e-app guides, objection scripts, product knowledge, or licensing. Example: `!ask what is the Americo e-app guide?`"
-    );
+    await message.reply("Hey! Ask me anything — carrier links, e-app guides, objection scripts, product knowledge, or licensing. Type `!ask` followed by your question.");
     return;
   }
 
@@ -284,16 +370,14 @@ discord.on(Events.MessageCreate, async (message) => {
 // ── Ready ─────────────────────────────────────────────────────────────────────
 discord.once(Events.ClientReady, async (client) => {
   console.log(`✅ Bot online as ${client.user.tag}`);
-  console.log(`📡 Listening in: ${ALLOWED_CHANNELS.join(", ")}`);
   client.user.setActivity("!ask me anything", { type: 3 });
 
-  // Find #wins-and-closes and schedule the leaderboard
   const guild = client.guilds.cache.first();
   if (guild) {
     const winsChannel = guild.channels.cache.find(c => c.name?.includes("wins-and-closes"));
     if (winsChannel) {
-      scheduleLeaderboard(winsChannel);
-      console.log(`🏆 Leaderboard scheduled for 9PM MST in #${winsChannel.name}`);
+      await scheduleAll(winsChannel);
+      console.log(`🏆 Daily/Weekly/Monthly boards scheduled in #${winsChannel.name}`);
     }
   }
 });
